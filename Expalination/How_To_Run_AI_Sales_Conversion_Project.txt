@@ -1,0 +1,341 @@
+
+HOW TO RUN THE AI SALES CONVERSION PROJECT
+==========================================
+
+This guide explains how to run the AI-Based Speech-to-Text + NLP + Sales Conversion Prediction System after receiving the ZIP project folder.
+
+------------------------------------------------------------
+
+1. SOFTWARE REQUIREMENTS
+------------------------
+
+Before running the project, install the following software:
+
+1. Python 3.10 or above
+Download:
+https://www.python.org/downloads/
+
+IMPORTANT:
+While installing Python, enable:
+[✓] Add Python to PATH
+
+------------------------------------------------------------
+
+2. INSTALL VS CODE
+------------------
+
+Download Visual Studio Code:
+
+https://code.visualstudio.com/
+
+Install normally.
+
+------------------------------------------------------------
+
+3. INSTALL FFmpeg
+-----------------
+
+This project uses Whisper AI for speech recognition.
+Whisper requires FFmpeg.
+
+Download FFmpeg:
+https://www.gyan.dev/ffmpeg/builds/
+
+Download:
+ffmpeg-release-essentials.zip
+
+Steps:
+1. Extract ZIP
+2. Open extracted folder
+3. Open "bin" folder
+4. Copy path
+
+Example:
+C:\ffmpeg\bin
+
+5. Search:
+"Environment Variables"
+
+6. Open:
+Edit the system environment variables
+
+7. Click:
+Environment Variables
+
+8. Under System Variables:
+Select Path → Edit
+
+9. Click New
+
+10. Paste FFmpeg bin path
+
+11. Click OK
+
+------------------------------------------------------------
+
+4. EXTRACT PROJECT ZIP
+----------------------
+
+Suppose ZIP file name is:
+
+Sales_Conversion_Project.zip
+
+Steps:
+1. Right-click ZIP file
+2. Click:
+Extract All
+
+3. Extract to desired location.
+
+Example:
+C:\Users\Username\Documents\
+
+------------------------------------------------------------
+
+5. OPEN PROJECT IN VS CODE
+--------------------------
+
+1. Open VS Code
+2. Click:
+File → Open Folder
+
+3. Select:
+Sales_Conversion_Project
+
+------------------------------------------------------------
+
+6. OPEN TERMINAL
+----------------
+
+Inside VS Code:
+
+Click:
+Terminal → New Terminal
+
+------------------------------------------------------------
+
+7. CREATE VIRTUAL ENVIRONMENT
+-----------------------------
+
+Run command:
+
+python -m venv venv
+
+This creates isolated Python environment.
+
+------------------------------------------------------------
+
+8. ACTIVATE VIRTUAL ENVIRONMENT
+-------------------------------
+
+Run:
+
+venv\Scripts\activate
+
+After activation, terminal shows:
+
+(venv)
+
+------------------------------------------------------------
+
+9. INSTALL PROJECT LIBRARIES
+----------------------------
+
+Run:
+
+pip install -r requirements.txt
+
+This installs all required libraries automatically.
+
+Libraries include:
+- streamlit
+- whisper
+- spacy
+- pandas
+- scikit-learn
+- textblob
+- torch
+
+------------------------------------------------------------
+
+10. INSTALL SPACY LANGUAGE MODEL
+--------------------------------
+
+Run:
+
+python -m spacy download en_core_web_sm
+
+This downloads English NLP model.
+
+------------------------------------------------------------
+
+11. CHECK PROJECT STRUCTURE
+---------------------------
+
+Project folder should look like:
+
+Sales_Conversion_Project/
+│
+├── app.py
+├── requirements.txt
+│
+├── data/
+│   ├── archive/
+│   └── sales_features.csv
+│
+├── outputs/
+│   └── transcript.txt
+│
+├── src/
+│   ├── speech_to_text.py
+│   ├── nlp_processing.py
+│   ├── sentiment_analysis.py
+│   ├── named_entity_recognition.py
+│   ├── feature_engineering.py
+│   └── sales_prediction.py
+│
+└── venv/
+
+------------------------------------------------------------
+
+12. RUN THE WEB APPLICATION
+---------------------------
+
+Run:
+
+streamlit run app.py
+
+------------------------------------------------------------
+
+13. OPEN WEB APP
+----------------
+
+After running command, terminal shows:
+
+Local URL:
+http://localhost:8501
+
+Open this URL in browser.
+
+------------------------------------------------------------
+
+14. HOW TO USE THE APPLICATION
+------------------------------
+
+1. Upload customer audio file
+   Supported formats:
+   - .wav
+   - .mp3
+   - .m4a
+
+2. Click:
+Analyze Customer Call
+
+3. System automatically performs:
+   - Speech-to-Text
+   - NLP Processing
+   - Sentiment Analysis
+   - Named Entity Recognition
+   - Feature Engineering
+   - Sales Prediction
+
+------------------------------------------------------------
+
+15. OUTPUTS DISPLAYED
+---------------------
+
+The application shows:
+
+1. Transcript
+2. Sentiment Score
+3. Customer Emotion
+4. Named Entities
+5. Extracted Features
+6. Sales Conversion Prediction
+
+------------------------------------------------------------
+
+16. POSSIBLE ERRORS AND SOLUTIONS
+---------------------------------
+
+ERROR:
+ffmpeg not found
+
+SOLUTION:
+FFmpeg not added to PATH correctly.
+
+Restart VS Code after setting PATH.
+
+------------------------------------------------------------
+
+ERROR:
+No module found
+
+SOLUTION:
+Run again:
+
+pip install -r requirements.txt
+
+------------------------------------------------------------
+
+ERROR:
+spaCy model missing
+
+SOLUTION:
+Run:
+
+python -m spacy download en_core_web_sm
+
+------------------------------------------------------------
+
+ERROR:
+Port already in use
+
+SOLUTION:
+Run:
+
+streamlit run app.py --server.port 8502
+
+------------------------------------------------------------
+
+17. HOW TO STOP APPLICATION
+---------------------------
+
+In terminal press:
+
+CTRL + C
+
+------------------------------------------------------------
+
+18. IMPORTANT NOTES
+-------------------
+
+1. Internet may be required first time for model downloads.
+
+2. Whisper model downloads automatically on first run.
+
+3. Large audio files may take more processing time.
+
+4. CPU systems will run slower than GPU systems.
+
+------------------------------------------------------------
+
+19. PROJECT PURPOSE
+-------------------
+
+This project demonstrates:
+- Artificial Intelligence
+- NLP
+- Speech Recognition
+- Machine Learning
+- Web Application Development
+
+for customer sales-call analysis and prediction.
+
+------------------------------------------------------------
+
+20. FINAL RESULT
+----------------
+
+The system predicts whether a customer is likely to convert into a successful sale based on conversation analysis.
+
